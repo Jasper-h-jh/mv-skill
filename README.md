@@ -1,6 +1,6 @@
 # mv-skill · 像素风动态绘本音乐 MV 制作 Skill
 
-一套可直接被 AI Agent 加载的 Skill（`SKILL.md` + references + 可运行脚本/模板），用于把一首歌做成像素风／插画风格的「动态绘本」MV：AI 关键帧 + 五帧过渡动画 + Ken Burns 运镜 + 歌词字幕，ffmpeg 渲染成 1920×1080@30fps 成片。
+一套可直接被豆包Agent加载的Skill（`SKILL.md` + references + 可运行脚本/模板），用于把一首歌做成像素风／插画风格的「动态绘本」MV：AI 关键帧 + 五帧过渡动画 + Ken Burns 运镜 + 歌词字幕，ffmpeg 渲染成 1920×1080@30fps 成片。
 
 ## 产物形态
 
