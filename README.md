@@ -2,6 +2,17 @@
 
 一套可直接被豆包Agent加载的Skill（`SKILL.md` + references + 可运行脚本/模板），用于把一首歌做成像素风／插画风格的「动态绘本」MV：AI 关键帧 + 五帧过渡动画 + Ken Burns 运镜 + 歌词字幕，ffmpeg 渲染成 1920×1080@30fps 成片。
 
+## 演示视频
+
+《红豆》像素 MV · 帧动画版 v1，3 分 56 秒，本仓库工作流产出的真实成片。
+
+[![《红豆》像素 MV 演示封面 — 点击在线播放](demo/poster.jpg)](https://jasper-h-jh.github.io/mv-skill/)
+
+- 在线播放（带播放器与流程说明的介绍页）：**https://jasper-h-jh.github.io/mv-skill/**
+- 直接下载演示文件：[`demo/hongdou-demo-720p.mp4`](demo/hongdou-demo-720p.mp4)（720p，约 16 MB）
+
+> 说明：GitHub 的 Markdown 不支持内嵌播放 mp4，所以演示视频以上面的介绍页（GitHub Pages，内置播放器）承载；上方封面图可直接点击进入播放页。
+
 ## 产物形态
 
 - 关键帧母版统一 2048×1152（16:9），像素风／插画风，深色描边、有限色板。
@@ -29,6 +40,10 @@
 
 ```text
 mv-skill/
+├─ index.html                   # 介绍页（GitHub Pages，内置演示视频播放器）
+├─ demo/
+│  ├─ hongdou-demo-720p.mp4     # 演示成片《红豆》720p
+│  └─ poster.jpg                # 演示封面
 ├─ SKILL.md                     # Skill 主文件（含完整流程与规则速查）
 ├─ references/
 │  ├─ workflow.md               # 阶段细则、提问清单、验收与备份规范

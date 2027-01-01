@@ -9,3 +9,7 @@ MV/
 still_*.png
 v*_check_*.png
 ffmpeg.log
+
+# 例外：演示视频与封面需要入库（供 GitHub Pages 介绍页播放）
+!demo/*.mp4
+!demo/*.jpg

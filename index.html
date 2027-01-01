@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mv-skill · 像素风动态绘本音乐 MV</title>
+<meta name="description" content="mv-skill：把一首歌做成像素风动态绘本 MV 的完整工作流，含演示视频《红豆》。">
+<!-- ===== 样式 ===== -->
+<style>
+  :root{
+    --bg:#0e1118;
+    --bg-soft:#161b25;
+    --card:#1b2130;
+    --line:#2a3242;
+    --text:#e8ecf4;
+    --muted:#9aa6bb;
+    --red:#e05a5a;
+    --gold:#e7c07b;
+    --teal:#6fbfa8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(224,90,90,.18), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(231,192,123,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,"Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(231,192,123,.35)}
+  a:hover{border-bottom-color:var(--gold)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:rgba(255,255,255,.07);padding:.12em .42em;border-radius:5px}
+
+  /* ===== Hero ===== */
+  header{padding:64px 0 30px;text-align:center}
+  .kicker{
+    display:inline-block;font-size:13px;letter-spacing:.32em;color:var(--gold);
+    border:1px solid rgba(231,192,123,.4);border-radius:999px;padding:5px 16px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(30px,5.4vw,52px);margin:0 0 14px;letter-spacing:.06em;font-weight:700}
+  h1 .em{color:var(--red)}
+  .sub{color:var(--muted);font-size:clamp(14px,2vw,17px);margin:0 auto;max-width:620px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  .badge{font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:8px;padding:4px 11px}
+
+  /* ===== 播放器 ===== */
+  .player{
+    position:relative;margin:34px 0 0;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:#000;
+    box-shadow:0 26px 70px -28px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .player-bar{
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    padding:12px 16px;background:var(--bg-soft);border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+  }
+  .player-bar b{color:var(--text);font-weight:600}
+  .filelink{font-size:13px}
+
+  /* ===== 章节 ===== */
+  section{padding:52px 0;border-top:1px solid rgba(255,255,255,.06)}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:.04em}
+  h2 span{color:var(--red);margin-right:10px;font-size:15px;letter-spacing:.2em}
+  .lead{color:var(--muted);margin:0 0 26px;font-size:14.5px}
+
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--gold);letter-spacing:.02em}
+  .card p{margin:0;font-size:13.8px;color:var(--muted)}
+  .stat{font-size:24px;color:var(--text);font-weight:700;letter-spacing:.02em}
+  .stat small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:0}
+
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px 16px 62px;font-size:14px;
+  }
+  ol.steps li::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    position:absolute;left:18px;top:16px;font-size:15px;color:var(--red);font-weight:700;letter-spacing:.06em;
+  }
+  ol.steps li b{color:var(--text)}
+  ol.steps li em{color:var(--muted);font-style:normal;display:block;font-size:13.2px;margin-top:3px}
+
+  .rule{border-left:3px solid var(--red);background:rgba(224,90,90,.07);border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;color:#f0d7d7;margin-bottom:12px}
+  .rule b{color:#fff}
+
+  pre{
+    background:#0b0f16;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.65;color:#cfd8e6;
+  }
+  pre .c{color:#5f6d84}
+  pre .k{color:var(--teal)}
+
+  .links{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+  @media (max-width:700px){.links{grid-template-columns:1fr}}
+  .links a{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;font-size:14px;color:var(--text);
+  }
+  .links a:hover{border-color:rgba(231,192,123,.55);background:#1f2534}
+  .links a span{display:block;color:var(--muted);font-size:12.6px;margin-top:3px;border:none}
+
+  footer{padding:38px 0 60px;text-align:center;color:#6f7b90;font-size:12.5px;border-top:1px solid rgba(255,255,255,.06)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker">MV-SKILL · 像素风动态绘本</div>
+  <h1>把一首歌，做成<span class="em">一本会动的画册</span></h1>
+  <p class="sub">关键帧母版 + 五帧过渡动画 + Ken Burns 运镜 + 歌词字幕，全流程用 AI 生图与程序合成完成，ffmpeg 直出 1080p 成片。</p>
+  <div class="badges">
+    <span class="badge">1920×1080 · 30fps</span>
+    <span class="badge">h264 + aac</span>
+    <span class="badge">8 步工作流</span>
+    <span class="badge">可直接被 Agent 加载</span>
+  </div>
+
+  <!-- ===== 演示视频 ===== -->
+  <div class="player">
+    <video controls preload="metadata" playsinline poster="demo/poster.jpg">
+      <source src="demo/hongdou-demo-720p.mp4" type="video/mp4">
+      你的浏览器不支持 video 标签，可<a href="demo/hongdou-demo-720p.mp4">直接下载演示视频</a>。
+    </video>
+    <div class="player-bar">
+      <span><b>演示作品</b>　《红豆》像素 MV · 帧动画版 v1　·　3 分 56 秒</span>
+      <a class="filelink" href="demo/hongdou-demo-720p.mp4">下载 720p 演示文件（约 16 MB）</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 作品参数 ===== -->
+<section class="wrap">
+  <h2><span>01</span>这支片子是怎么长出来的</h2>
+  <p class="lead">画面全部由 AI 关键帧驱动，人物在每个镜头里只做小幅动作，靠程序完成过渡与运镜——所以是"动态绘本"，不是逐帧手绘动画。</p>
+  <div class="grid g3">
+    <div class="card">
+      <h3>关键帧母版</h3>
+      <p>每镜一张 2048×1152 母版，角色圣经锁死发型服饰与道具归属（谁持伞、谁捧碗），全片统一深色描边与有限色板。</p>
+    </div>
+    <div class="card">
+      <h3>五帧过渡</h3>
+      <p>每镜 <code>m2 / m1 / 00 / p1 / p2</code> 五帧，同一母版锚定生成，smoothstep 交叉淡化，衣摆、雪花、水波各自呼吸。</p>
+    </div>
+    <div class="card">
+      <h3>运镜与字幕</h3>
+      <p>Ken Burns 平滑推拉摇移，全片无抖动；歌词按 LRC 时间轴底部描边字幕，与镜头切换点对齐。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 红线 ===== -->
+<section class="wrap">
+  <h2><span>02</span>三条不能回退的红线</h2>
+  <p class="lead">这些是被反复否掉之后写进 Skill 的硬约束，也是这类片子最容易翻车的地方。</p>
+  <div class="rule"><b>不做"强虚化背景 + 抠图小人平移"。</b>每个镜头必须是对应歌词的完整叙事画面，人物不能在模糊背景上抽搐移动。</div>
+  <div class="rule"><b>重复副歌不复用旧关键帧换运镜。</b>必须生成同画风同角色的全新场景，让剧情往前递进，而不是原地打转。</div>
+  <div class="rule"><b>全片统一"前后帧过渡"路线。</b>图生视频片段画风与清晰度对不上，路线定了就不混用。</div>
+</section>
+
+<!-- ===== 流程 ===== -->
+<section class="wrap">
+  <h2><span>03</span>端到端八步</h2>
+  <p class="lead">从拿到音频到交付成片，每一步都有验收物，避免一次性铺满素材再返工。</p>
+  <ol class="steps">
+    <li><b>需求接收</b><em>音频、LRC 歌词、风格参考、画幅与实测时长；顺带探测 python / PIL / ffmpeg / 中文字体。</em></li>
+    <li><b>主角形象先行（第一闸门）</b><em>据曲风情绪与歌词意象判断男女主身份气质，出双人同框定调图与立绘，用户确认后固化为角色圣经。</em></li>
+    <li><b>歌词时间轴与分镜</b><em>解析 LRC 时间码，按前奏/主歌/副歌/间奏/尾奏分段，输出"镜头号 | 时间 | 歌词 | 画面 | 景别运镜 | KF"。</em></li>
+    <li><b>关键帧母版</b><em>先生成 3–5 张核心 KF 逐张验收，新 KF 实传已确认形象作身份锚，prompt 写死角色与道具。</em></li>
+    <li><b>每镜五帧动画</b><em>以同一母版为唯一参考生成四张递进帧，只改衣摆发丝水波等小幅元素；先做 1 镜样片，再分批 2–4 镜并行。</em></li>
+    <li><b>镜头表与引擎接入</b><em>改 SHOTS 的 bg/时段/运镜参数；帧目录名等于 KF 文件名去 .png，引擎自动扫描进 ANIM_KEYS。</em></li>
+    <li><b>静帧验证</b><em>渲染前抽每个新镜中点、字幕切换点、片头与结尾，目检角色、道具、构图、黑帧与色调。</em></li>
+    <li><b>渲染与交付</b><em>rawvideo 管道给 ffmpeg 出片，ffprobe 核验时长/分辨率/帧率/编码，再从成片抽帧复验，版本递增不覆盖。</em></li>
+  </ol>
+</section>
+
+<!-- ===== 使用 ===== -->
+<section class="wrap">
+  <h2><span>04</span>装上就能用</h2>
+  <p class="lead">把仓库放进 Agent 的 skills 目录，提及"像素风 MV / 歌词分镜 / 动态绘本"即可命中。</p>
+  <pre><span class="c"># 1. 克隆到 skills 目录</span>
+git clone https://github.com/Jasper-h-jh/mv-skill.git
+
+<span class="c"># 2. 单镜样片：目录里需含 frame_m2 / m1 / 00 / p1 / p2</span>
+python scripts/make_clip.py "MV/帧动画/KF01_初遇"
+
+<span class="c"># 3. 复制模板后改路径 / KF / 歌词 / 文字，先抽静帧再渲全片</span>
+python render_mv.py --stills <span class="k">"6,24,52"</span>
+python render_mv.py --video</pre>
+</section>
+
+<!-- ===== 链接 ===== -->
+<section class="wrap">
+  <h2><span>05</span>仓库导航</h2>
+  <p class="lead">Skill 主文件写明流程与规则速查，references 里是分镜、prompt、引擎与踩坑全集。</p>
+  <div class="links">
+    <a href="https://github.com/Jasper-h-jh/mv-skill">GitHub 仓库<span>源码、Issues 与版本历史</span></a>
+    <a href="https://github.com/Jasper-h-jh/mv-skill/blob/main/SKILL.md">SKILL.md<span>流程总纲与 10 条规则速查</span></a>
+    <a href="https://github.com/Jasper-h-jh/mv-skill/blob/main/references/image-prompts.md">image-prompts<span>形象判断、母版与五帧 prompt 模板</span></a>
+    <a href="https://github.com/Jasper-h-jh/mv-skill/blob/main/references/render-engine.md">render-engine<span>渲染引擎架构与 ffmpeg 排错</span></a>
+  </div>
+</section>
+
+<footer class="wrap">
+  mv-skill · 像素风动态绘本音乐 MV 工作流　|　演示作品《红豆》帧动画版 v1
+</footer>
+
+</body>
+</html>
